@@ -51,8 +51,8 @@ button{font:inherit;color:inherit;cursor:pointer}.av{display:inline-grid;place-i
 <p class="note" id="m-note" hidden></p>
 </div>
 <button id="bear" type="button" aria-label="คลิกปลาปักเป่า">
-<img class="idle" src="data:image/webp;base64,PLACEHOLDER_IDLE" alt="ปลาปักเป่า" draggable="false">
-<img class="chomp" src="data:image/jpeg;base64,PLACEHOLDER_CHOMP" alt="" draggable="false">
+<img class="idle" src="fish-idle.webp" alt="ปลาปักเป่า" draggable="false">
+<img class="chomp" src="fish-chomp.jpg" alt="" draggable="false">
 </button>
 <div class="big"><div class="n" id="total">0</div><div class="l">คลิกทั้งหมด</div></div>
 <div class="chips">
@@ -131,7 +131,7 @@ $('mute').addEventListener('click',function(){muted=!muted;store.set('bear-mute'
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){tab=b.dataset.tab;store.set('bear-tab',tab);renderBoard()})});
 setInterval(flush,1800);setInterval(updateOwn,200);
 function setStatus(s){$('status').textContent=s}
-async function init(){renderBoard();updateOwn();renderMember();if(!sb){ready=true;setStatus('เชื่อมต่อไม่ได้');return}ready=true;if(myId){try{var res=await sb.from('players').select('*').eq('id',myId).maybeSingle();if(res.data){serverDoc=res.data;players.set(myId,res.data)}else{myId=null;store.set('puffer-player-id','')}}catch(e){}}try{var res=await sb.from('players').select('*').order('total',{ascending:false});players=new Map();(res.data||[]).forEach(function(d){players.set(d.id,d)});if(myId&&players.has(myId))serverDoc=players.get(myId);loaded=true;var members=0;players.forEach(function(d){if(d.name)members++});setStatus('ออนไลน์ · '+fmt(members)+' สมาชิก');updateOwn();renderBoard();renderMember();sb.channel('players-all').on('postgres_changes',{event:'*',schema:'public',table:'players'},function(payload){if(payload.eventType==='DELETE'){players.delete(payload.old.id);if(payload.old.id===myId){serverDoc=null;myId=null;store.set('puffer-player-id','')}}else{players.set(payload.new.id,payload.new);if(payload.new.id===myId&&!inflight)serverDoc=payload.new}var members=0;players.forEach(function(d){if(d.name)members++});setStatus('ออนไลน์ · '+fmt(members)+' สมาชิก');updateOwn();renderBoard();renderMember()}).subscribe()}catch(e){console.error(e);setStatus('โหลดอันดับไม่ได้');loaded=true;renderMember()}}
+async function init(){renderBoard();updateOwn();renderMember();if(!sb){ready=true;setStatus('เชื่อมต่อไม่ได้');return}ready=true;if(myId){try{var res=await sb.from('players').select('*').eq('id',myId).maybeSingle();if(res.data){serverDoc=res.data;players.set(myId,res.data)}else{myId=null;store.set('puffer-player-id','')}}catch(e){}}try{var res=await sb.from('players').select('*').order('total',{ascending:false});players=new Map();(res.data||[]).forEach(function(d){players.set(d.id,d)});if(myId&&players.has(myId))serverDoc=players.get(myId);loaded=true;var members=0;players.forEach(function(d){if(d.name)members++});setStatus('ออนไลน์ · '+fmt(members)+' สมาชิก');updateOwn();renderBoard();renderMember();sb.channel('players-all').on('postgres_changes',{event:'*',schema:'public',table:'players'},function(payload){if(payload.eventType==='DELETE'){players.delete(payload.old.id);if(payload.old.id===myId){serverDoc=null;myId=null;store.set('puffer-player-id','')}}else{players.set(payload.new.id,payload.new);if(payload.new.id===myId&&!inflight)serverDoc=payload.new}var members=0;players.forEach(function(d){if(d.name)members++});setStatus('ออนไลน์ · '+fmt(members)+' สมาชิก';updateOwn();renderBoard();renderMember()}).subscribe()}catch(e){console.error(e);setStatus('โหลดอันดับไม่ได้');loaded=true;renderMember()}}
 init();
 })();
 
