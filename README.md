@@ -1,25 +1,10 @@
 # ศึกปลาปักเป่า (Pufferfish Click)
 
-เกมคลิกปลาปักเป่า พร้อมระบบสมัครสมาชิกและจัดอันดับผ่าน **Supabase**
+เกมคลิกปลาปักเป่า + ระบบสมัครสมาชิก + อันดับประเทศ (ไทย) ผ่าน **Supabase**
 
-## คุณสมบัติ
-- สมัครสมาชิก (ชื่อ + สี)
-- ประเทศ: **ไทย** เท่านั้น
-- ตารางอันดับ: วันนี้ / ตลอดกาล / ความเร็ว / ประเทศ
-- Realtime sync ผ่าน Supabase
+## เล่นได้ที่
+https://erer343443-a11y.github.io/pufferfish-click/
 
-## วิธีเล่น
-1. เปิดไฟล์ `index.html` ในเบราว์เซอร์
-2. สมัครสมาชิก
-3. คลิกปลาให้เร็วที่สุด!
-
-## Supabase Project
-- URL: `https://euhfsmsvyykinxprbdiv.supabase.co`
+## Supabase
+- Project URL: https://euhfsmsvyykinxprbdiv.supabase.co
 - Table: `players`
-
-## หมายเหตุ
-ไฟล์เกมเต็มมีขนาดใหญ่ (~400KB) เพราะมีรูปและเสียงฝังอยู่  
-ดาวน์โหลด `index.html` จากไฟล์ในแชท (artifacts) หรือรออัปโหลดเวอร์ชันเต็ม
-
----
-Made with Supabase + Grok
